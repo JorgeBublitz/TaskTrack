@@ -852,9 +852,11 @@ input[aria-invalid="true"]:focus {
   color: var(--text);
 }
 
-/* Estado ativo com cor própria (não só um cinza quase igual ao fundo),
-   pra dar pra ver em qual página você está sem precisar passar o mouse. */
+/* Estado ativo com cor própria e borda visível — no tema claro o
+   --accent-soft é quase branco, então só o fundo não dava pra perceber
+   qual página estava ativa sem passar o mouse. */
 .topnav-actions > button.is-active {
+  border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent-strong);
 }
@@ -867,8 +869,12 @@ input[aria-invalid="true"]:focus {
   color: var(--danger);
 }
 
+/* Mesmo motivo do estado ativo acima: --danger-soft é quase branco no
+   tema claro, então o hover precisa de uma borda pra ficar perceptível. */
 .topnav-actions .topnav-logout:hover {
+  border-color: var(--danger-border);
   background: var(--danger-soft);
+  color: var(--danger);
 }
 
 .theme-toggle {
@@ -1243,6 +1249,7 @@ input[aria-invalid="true"]:focus {
 
 .profile-page {
   max-width: 32rem;
+  margin-inline: auto;
 }
 
 .profile-header h1 {
