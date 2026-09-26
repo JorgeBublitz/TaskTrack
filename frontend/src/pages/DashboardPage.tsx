@@ -5,6 +5,7 @@ import { Dropdown, type DropdownOption } from '../components/Dropdown';
 import { ProfilePanel } from '../components/ProfilePanel';
 import { TaskCard } from '../components/TaskCard';
 import { TaskForm } from '../components/TaskForm';
+import { ThemeIcon } from '../components/ThemeIcon';
 import { EMPTY_TASK, STATUS_LABEL, isOverdue } from '../constants';
 import { useTheme } from '../contexts/ThemeContext';
 import type { Session } from '../contexts/AuthContext';
@@ -257,7 +258,9 @@ export function DashboardPage({ session, onLogout, onProfileUpdated }: { session
           <nav aria-label="Navegação principal" className="topnav-actions">
             <button type="button" className={page === 'tasks' ? 'is-active' : ''} onClick={() => setPage('tasks')}>Tarefas</button>
             <button type="button" className={page === 'profile' ? 'is-active' : ''} onClick={() => setPage('profile')}>Perfil</button>
-            <button type="button" className="theme-toggle topnav-icon" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'}>{theme === 'dark' ? '☀' : '☾'}</button>
+            <button type="button" className="theme-toggle topnav-icon" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'}>
+              <ThemeIcon theme={theme} />
+            </button>
             <button type="button" className="topnav-logout" onClick={onLogout}>Sair</button>
           </nav>
         </header>

@@ -8,15 +8,19 @@
 :root {
   color-scheme: light;
 
-  /* Superfícies e texto */
-  --bg: #fafafa;
+  /* Superfícies e texto
+     Bordas e o fundo "2" mais escuros que o padrão Linear/Vercel costuma
+     usar — no monitor real, aquele nível de sutileza ficava ilegível.
+     Prioriza dar pra ver o contorno de cada campo/cartão sem precisar
+     forçar a vista. */
+  --bg: #f4f4f5;
   --surface: #ffffff;
-  --surface-2: #f4f4f5;
-  --border: #e4e4e7;
-  --border-strong: #d4d4d8;
+  --surface-2: #e4e4e7;
+  --border: #c9c9cf;
+  --border-strong: #a1a1aa;
   --text: #18181b;
   --text-muted: #52525b;
-  --text-subtle: #a1a1aa;
+  --text-subtle: #8a8a92;
 
   /* Acento único */
   --accent: #6366f1;
@@ -843,10 +847,16 @@ input[aria-invalid="true"]:focus {
   transition: background 0.15s, color 0.15s;
 }
 
-.topnav-actions > button:hover,
-.topnav-actions > button.is-active {
+.topnav-actions > button:hover {
   background: var(--surface-2);
   color: var(--text);
+}
+
+/* Estado ativo com cor própria (não só um cinza quase igual ao fundo),
+   pra dar pra ver em qual página você está sem precisar passar o mouse. */
+.topnav-actions > button.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
 }
 
 .topnav-actions .topnav-icon {
@@ -880,6 +890,16 @@ input[aria-invalid="true"]:focus {
 .theme-toggle:hover {
   border-color: var(--text-subtle);
   color: var(--text);
+}
+
+.theme-toggle svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* ==========================================================================
