@@ -877,7 +877,11 @@ input[aria-invalid="true"]:focus {
   color: var(--danger);
 }
 
-.theme-toggle {
+/* Especificidade maior que ".topnav-actions > button" de propósito: aquela
+   regra também define padding, e sem isso o padding do botão de texto
+   "vazava" pro ícone, sobrando uma caixa de conteúdo minúscula onde o
+   svg (maior que ela) ficava espremido pro canto em vez de centralizado. */
+.topnav-actions > button.theme-toggle {
   display: grid;
   place-items: center;
   width: 2.1rem;
