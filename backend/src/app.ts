@@ -7,6 +7,7 @@ import taskRoutes from "./routes/taskRoutes";
 
 const app = express();
 
+app.disable("x-powered-by");
 app.use(helmet());
 const allowedOrigins = [
   env.clientUrl,
@@ -15,7 +16,12 @@ const allowedOrigins = [
 ];
 
 app.use(cors({ origin: allowedOrigins }));
-app.use(express.json());
+app.use(express.json({ limit: "100kb" }));
+
+app.use("/api", (_req, res, next) => {
+  res.setHeader("Cache-Control", "no-store");
+  next();
+});
 
 app.get("/health", (_req, res) => {
   res.json({ status: "ok" });
