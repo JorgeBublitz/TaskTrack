@@ -30,7 +30,7 @@ jobs:
       - name: Run integration tests against MongoDB 7
         env:
           NODE_ENV: test
-          MONGODB_URI: mongodb://127.0.0.1:27017/tasktrack_ci
+          MONGO_URL: mongodb://127.0.0.1:27017/tasktrack_ci
           JWT_SECRET: ci-super-secret-jwt-key-32-chars-min
           CLIENT_URL: http://localhost:5173
         run: npm test

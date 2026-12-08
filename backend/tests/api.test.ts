@@ -5,8 +5,8 @@ import app from "../src/app";
 import { Task } from "../src/models/Task";
 import { User } from "../src/models/User";
 
-const MONGODB_URI =
-  process.env.MONGODB_URI ?? "mongodb://127.0.0.1:27017/tasktrack_test";
+const MONGO_URL =
+  process.env.MONGO_URL ?? "mongodb://127.0.0.1:27017/tasktrack_test";
 
 async function registerAndLogin(email: string, name: string) {
   await request(app)
@@ -24,7 +24,7 @@ async function registerAndLogin(email: string, name: string) {
 
 describe("TaskTrack API — Auth, CRUD & Anti-IDOR Integration", () => {
   beforeAll(async () => {
-    await mongoose.connect(MONGODB_URI);
+    await mongoose.connect(MONGO_URL);
   });
 
   beforeEach(async () => {
