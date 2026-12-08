@@ -1,3 +1,5 @@
+﻿<p align="center"><img src="./assets/banner.svg" alt="TaskTrack — Full-Stack Task Manager" width="100%" /></p>
+
 <div align="center">
 
 # TaskTrack
@@ -138,3 +140,4 @@ A interface ficará disponível em `http://localhost:5173`.
 ---
 
 Desenvolvido por Jorge Bublitz
+
