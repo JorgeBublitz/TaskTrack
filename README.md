@@ -6,6 +6,7 @@
 
 **Aplicação fullstack de gerenciamento pessoal de tarefas com autenticação JWT, filtros dinâmicos, reordenação e interface React + MongoDB.**
 
+[![CI](https://github.com/JorgeBublitz/TaskTrack/actions/workflows/ci.yml/badge.svg)](https://github.com/JorgeBublitz/TaskTrack/actions/workflows/ci.yml)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-Express_5-339933?style=flat-square&logo=node.js&logoColor=white)](https://expressjs.com/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
